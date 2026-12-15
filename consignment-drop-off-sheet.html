@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare a consignment drop-off sheet for goods delivered to a shop. Fill it out offline, check quantities, and print a copy for each party.">
+  <title>Consignment drop-off sheet · Shelf Slip</title>
+  <style>
+    :root { color-scheme: light; font: 100%/1.45 "Helvetica Neue", Arial, sans-serif; color: #202923; background: #eaf0ec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px clamp(12px, 4vw, 48px) 56px; }
+    main, .toolbar, .links { max-width: 940px; margin-inline: auto; }
+    .toolbar { display: flex; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .toolbar p { margin: 0; max-width: 60ch; }
+    button { font: inherit; border-radius: 5px; padding: 8px 12px; cursor: pointer; border: 1px solid #89978c; background: white; color: #203b2c; }
+    button.primary { background: #214633; color: white; border-color: #214633; font-weight: 600; white-space: nowrap; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #126dc0; outline-offset: 2px; }
+    main { background: white; padding: clamp(18px, 4vw, 48px); box-shadow: 0 5px 20px #21463315; border-top: 6px solid #214633; }
+    .brand { color: #214633; font-size: 1rem; font-weight: 700; margin: 0 0 18px; }
+    h1 { font: 500 clamp(2rem, 6vw, 3.3rem)/1.08 Georgia, serif; margin: 0 0 24px; color: #183726; }
+    h2 { font-size: 1.15rem; margin: 22px 0 10px; }
+    .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 13px 18px; }
+    label { display: block; font-size: .92rem; font-weight: 600; }
+    .wide { grid-column: span 3; }
+    .sm { grid-column: span 2; }
+    input, textarea { display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 8px; border: 1px solid #a6b1a8; border-radius: 3px; background: #fcfdfb; color: #19261d; font: inherit; font-size: 1rem; font-weight: 400; line-height: 1.35; }
+    input:user-invalid { border-color: #a23223; }
+    textarea { resize: vertical; min-height: 2.7em; }
+    .tablewrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th { padding: 8px 4px; font-size: .86rem; font-weight: 600; text-align: left; color: #314638; border-bottom: 2px solid #658774; }
+    td { padding: 4px 3px; vertical-align: top; border-bottom: 1px solid #d1dbd4; }
+    td input { margin: 0; }
+    td:nth-child(3) input, td:nth-child(4) input, td output { text-align: right; }
+    td output { display: block; padding: 8px 2px; overflow-wrap: anywhere; }
+    .items col:nth-child(1) { width: 18%; }
+    .items col:nth-child(2) { width: 38%; }
+    .items col:nth-child(3) { width: 10%; }
+    .items col:nth-child(4) { width: 17%; }
+    .items col:nth-child(5) { width: 17%; }
+    .right { text-align: right; }
+    .row-controls, .totals { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .totals { justify-content: flex-end; gap: 6px 22px; font-size: .95rem; }
+    .notes { margin-top: 16px; }
+    .signatures { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 26px; }
+    .signature { border-top: 1px solid #364e3f; margin: 24px 0 3px; font-size: .9rem; padding-top: 5px; }
+    .footnote, .links { color: #4a594f; font-size: .9rem; }
+    .footnote { margin-bottom: 0; }
+    .links { margin-top: 16px; }
+    a { color: #205b3b; }
+    .print-value { display: none; }
+    .validation { color: #974119; }
+    @media screen and (max-width: 660px) {
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .wide, .sm { grid-column: span 6; }
+      .items { min-width: 565px; }
+      .signatures { gap: 12px; }
+    }
+    @page { size: auto; margin: 14mm; }
+    @media print {
+      :root, body, main { color: #111; background: white; }
+      body { margin: 0; padding: 0; font-size: 10pt; }
+      main { max-width: none; border-top: 2pt solid #233e2f; padding: 3mm 0 0; box-shadow: none; }
+      .toolbar, .row-controls, .links, .validation, input, textarea { display: none !important; }
+      .brand { font-size: 10pt; margin: 0 0 2mm; }
+      h1 { font-size: 26pt; margin: 0 0 5mm; }
+      h2 { margin: 5mm 0 1mm; font-size: 12pt; }
+      .grid { gap: 3mm 4mm; }
+      label, .footnote, .signature, th, .totals { font-size: 9pt; }
+      .print-value { display: block; font-size: 10pt; font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 7mm; border-bottom: .6pt solid #777; padding: 1mm 0; }
+      .tablewrap { overflow: visible; }
+      .items { min-width: 0; }
+      th { border-color: #333; }
+      tr, .signatures, .notes { break-inside: avoid; }
+      td { border-color: #9a9a9a; }
+      td .print-value { min-height: 7mm; border-bottom: 0; }
+      td:nth-child(3) .print-value, td:nth-child(4) .print-value { text-align: right; }
+      td output { padding: 1mm 0; }
+      .signatures { margin-top: 5mm; }
+      .totals { margin: 2mm 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <p>Fill this sheet in your browser or print it blank. Save a PDF before closing the tab to keep your entries.</p>
+    <button class="primary" id="print" type="button">Print / Save PDF</button>
+  </div>
+  <main>
+    <p class="brand">Shelf Slip</p>
+    <h1>Consignment drop-off sheet</h1>
+    <div class="grid">
+      <label class="wide">Maker or studio<input type="text" autocomplete="off"></label>
+      <label class="wide">Receiving shop or gallery<input type="text" autocomplete="off"></label>
+      <label class="sm">Date delivered<input type="date"></label>
+      <label class="sm">Delivery reference<input type="text"></label>
+      <label class="sm">Currency<input type="text" maxlength="12" placeholder="e.g. USD"></label>
+    </div>
+    <h2>Items delivered</h2>
+    <div class="tablewrap" role="region" aria-label="Items delivered">
+      <table class="items">
+        <colgroup><col><col><col><col><col></colgroup>
+        <thead><tr><th scope="col">Item / SKU</th><th scope="col">Description or variant</th><th scope="col" class="right">Quantity</th><th scope="col" class="right">Unit retail</th><th scope="col" class="right">Line retail</th></tr></thead>
+        <tbody id="items"></tbody>
+      </table>
+    </div>
+    <div class="row-controls">
+      <button id="add-row" type="button">Add a row</button>
+      <button id="remove-row" type="button">Remove last blank row</button>
+    </div>
+    <div class="totals" aria-live="polite">
+      <span>Units delivered <strong id="quantity-total">—</strong></span>
+      <span>Total retail <strong id="retail-total">—</strong></span>
+    </div>
+    <p class="validation" id="validation" role="status" hidden></p>
+    <label class="notes">Condition, display instructions or exceptions<textarea rows="2"></textarea></label>
+    <p class="footnote">Both parties acknowledge the quantities and condition recorded above.</p>
+    <div class="signatures">
+      <p class="signature">Delivered by · signature and date</p>
+      <p class="signature">Received by · signature and date</p>
+    </div>
+  </main>
+  <p class="links">Work out your share after a sale with the <a href="https://shelf-slip.leapingcricket256.chatgpt.site/">free Shelf Slip consignment calculator</a>. The same site has details of the $9 Shelf Slip Studio.</p>
+  <script>
+    const items = document.getElementById('items');
+    const formatRetail = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fields = ['Item or SKU', 'Description or variant', 'Quantity', 'Unit retail'];
+
+    function appendRow() {
+      const row = items.insertRow();
+      fields.forEach((label, index) => {
+        const input = document.createElement('input');
+        input.setAttribute('aria-label', label + ', row ' + items.rows.length);
+        input.type = index < 2 ? 'text' : 'number';
+        if (index >= 2) {
+          input.min = index === 2 ? '1' : '0';
+          input.step = index === 2 ? '1' : '0.01';
+          input.max = index === 2 ? '999999' : '9999999.99';
+        }
+        row.insertCell().append(input);
+      });
+      row.insertCell().append(document.createElement('output'));
+      return row;
+    }
+
+    function updateTotals() {
+      let units = 0;
+      let cents = 0;
+      let usedRows = 0;
+      let hasAllQuantities = true;
+      let hasAllPrices = true;
+      let invalid = false;
+      for (const row of items.rows) {
+        const inputs = Array.from(row.querySelectorAll('input'));
+        const [, , quantity, price] = inputs;
+        const output = row.querySelector('output');
+        output.textContent = '';
+        if (!inputs.some(field => field.value.trim() !== '' || field.validity.badInput)) continue;
+        usedRows++;
+        const validQuantity = quantity.value !== '' && quantity.validity.valid;
+        const validPrice = price.value !== '' && price.validity.valid;
+        hasAllQuantities &&= validQuantity;
+        hasAllPrices &&= validPrice;
+        invalid ||= !quantity.validity.valid || !price.validity.valid;
+        if (validQuantity) units += quantity.valueAsNumber;
+        if (validQuantity && validPrice) {
+          const lineCents = quantity.valueAsNumber * Math.round(price.valueAsNumber * 100);
+          cents += lineCents;
+          output.textContent = formatRetail.format(lineCents / 100);
+        }
+      }
+      document.getElementById('quantity-total').textContent = usedRows && hasAllQuantities ? units.toLocaleString('en-US') : '—';
+      document.getElementById('retail-total').textContent = usedRows && hasAllQuantities && hasAllPrices ? formatRetail.format(cents / 100) : '—';
+      const warning = document.getElementById('validation');
+      warning.hidden = !usedRows || (hasAllQuantities && hasAllPrices);
+      warning.textContent = invalid
+        ? 'Enter a positive whole quantity and a price of zero or more with up to two decimal places. Check the highlighted field before printing.'
+        : 'Complete the quantities and unit retail prices on every used row to show the full retail total. You may also leave prices blank.';
+    }
+
+    function preparePrint() {
+      document.querySelectorAll('main input, main textarea').forEach(input => {
+        let printed = input.nextElementSibling;
+        if (!printed || !printed.classList.contains('print-value')) {
+          printed = document.createElement('span');
+          printed.className = 'print-value';
+          input.after(printed);
+        }
+        printed.textContent = input.value;
+      });
+      updateTotals();
+    }
+
+    for (let i = 0; i < 7; i++) appendRow();
+    items.addEventListener('input', updateTotals);
+    document.getElementById('add-row').addEventListener('click', () => appendRow().querySelector('input').focus());
+    document.getElementById('remove-row').addEventListener('click', () => {
+      const last = items.rows[items.rows.length - 1];
+      if (items.rows.length > 1 && Array.from(last.querySelectorAll('input')).every(input => !input.value && !input.validity.badInput)) last.remove();
+    });
+    window.addEventListener('beforeprint', preparePrint);
+    document.getElementById('print').addEventListener('click', () => {
+      const invalid = document.querySelector('main input:invalid');
+      if (invalid) { invalid.reportValidity(); return; }
+      preparePrint();
+      window.print();
+    });
+  </script>
+</body>
+</html>
