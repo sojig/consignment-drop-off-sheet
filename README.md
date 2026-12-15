@@ -10,4 +10,4 @@ A free, offline form for an artist or maker delivering goods to a shop. It recor
 
 The form runs as a single file. All calculations happen in your browser. It uses no external scripts, fonts or storage. The code and printable form are released under the MIT License.
 
-When the shop reports sales, use the free online calculator to split the sale proceeds. Download Shelf Slip Studio for free to track inventory, sales and payouts across multiple shops. [Shelf Slip calculator and Studio](https://shelf-slip.leapingcricket256.chatgpt.site/#studio)
+When the shop reports sales, use the free online calculator to split the sale proceeds. Download Sojig for free to track inventory, sales and payouts across multiple shops. [Sojig calculator and download](https://shelf-slip.leapingcricket256.chatgpt.site/?from=github#studio)
